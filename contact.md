@@ -3,580 +3,469 @@ layout: default
 title: Contact
 ---
 
-<div class="contact-container">
-    <!-- Animated background elements -->
-    <div class="contact-bg-patterns">
-        <div class="geometric-pattern"></div>
-        <div class="particle-field"></div>
-    </div>
-
-    <div class="contact-header">
-        <h1>Get in Touch</h1>
-        <p class="subtitle">Let's discuss your next project or opportunity</p>
-    </div>
-
-    <div class="contact-content">
-        <div class="contact-info">
-            <div class="social-links">
-                <a href="https://github.com/disturbedbanana" class="social-link" target="_blank">
-                    <div class="social-icon">
-                        <i class="fab fa-github"></i>
-                    </div>
-                    <span>GitHub</span>
-                </a>
-                <a href="https://www.linkedin.com/in/lucas-guichard-link/" class="social-link" target="_blank">
-                    <div class="social-icon">
-                        <i class="fab fa-linkedin"></i>
-                    </div>
-                    <span>LinkedIn</span>
-                </a>
-                <a href="https://itch.io/profile/disturbedbanana" class="social-link" target="_blank">
-                    <div class="social-icon">
-                        <i class="fas fa-gamepad"></i>
-                    </div>
-                    <span>itch.io</span>
-                </a>
-            </div>
-
-            <div class="personal-info">
-                <a href="mailto:lucasguichard78@gmail.com" class="info-link">
-                    <i class="fas fa-envelope"></i>
-                    <span>lucasguichard78@gmail.com</span>
-                </a>
-                <div class="info-link">
-                    <i class="fas fa-phone"></i>
-                    <span>06 95 04 14 90</span>
-                </div>
-            </div>
-
-            <div class="cv-section">
-                <h2>CV</h2>
-                <div class="cv-buttons">
-                    <a href="/assets/cv.pdf" class="cv-button" target="_blank">
-                        <i class="fas fa-eye"></i>
-                        <span>View CV</span>
-                    </a>
-                    <a href="/assets/cv.pdf" class="cv-button" download>
-                        <i class="fas fa-download"></i>
-                        <span>Download CV</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <div class="contact-form">
-            <form action="https://formspree.io/f/mzzrnywb" method="POST">
-                <div class="form-group">
-                    <label for="name">Name</label>
-                    <input type="text" id="name" name="name" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="email">Email</label>
-                    <input type="email" id="email" name="email" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="subject">Subject</label>
-                    <input type="text" id="subject" name="subject" required>
-                </div>
-                
-                <div class="form-group">
-                    <label for="message">Message</label>
-                    <textarea id="message" name="message" rows="5" required></textarea>
-                </div>
-                
-                <button type="submit" class="submit-button">
-                    <i class="fas fa-paper-plane"></i>
-                    <span>Send Message</span>
-                </button>
-            </form>
-        </div>
-    </div>
-</div>
-
 <style>
-    /* Contact Page - Completely Redesigned */
-    .contact-container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 4rem 2rem;
-        position: relative;
-        min-height: 80vh;
-        overflow: hidden;
+  /* ── Contact Page ─────────────────────────────────── */
+  .contact-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+  }
+
+  /* ── Header ───────────────────────────────────────── */
+  .contact-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .contact-header h1 {
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent, #6366f1), #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .contact-header p {
+    font-size: 1.15rem;
+    color: var(--text-secondary, #9ca3af);
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* ── Two-Column Grid ──────────────────────────────── */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  @media (max-width: 768px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
     }
+  }
 
-    /* Clean Geometric Background */
-    .contact-bg-patterns {
-        position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 1;
-        pointer-events: none;
-        overflow: hidden;
-    }
+  /* ── Left Column ──────────────────────────────────── */
+  .contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
 
-    /* Subtle animated background */
-    .geometric-pattern {
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        background: 
-            radial-gradient(circle at 30% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 60%),
-            radial-gradient(circle at 70% 80%, rgba(240, 147, 251, 0.12) 0%, transparent 60%),
-            linear-gradient(135deg, rgba(79, 172, 254, 0.08) 0%, transparent 50%);
-        animation: background-pulse 15s ease-in-out infinite;
-    }
+  /* ── Social Cards ─────────────────────────────────── */
+  .social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
 
-    /* Single floating shape */
-    .particle-field {
-        position: absolute;
-        width: 100%;
-        height: 100%;
-    }
+  .social-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: rgba(18, 18, 26, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--text-primary, #f0f0f5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
 
-    .particle-field::before {
-        content: '';
-        position: absolute;
-        width: 100px;
-        height: 100px;
-        border: 2px solid rgba(99, 102, 241, 0.15);
-        border-radius: 50%;
-        top: 30%;
-        left: 15%;
-        animation: gentle-float 20s ease-in-out infinite;
-    }
+  .social-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(99, 102, 241, 0.15);
+    border-color: rgba(99, 102, 241, 0.25);
+  }
 
-    /* Add animated dots pattern */
-    .particle-field::after {
-        content: '';
-        position: absolute;
-        width: 100%;
-        height: 100%;
-        background-image: 
-            radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.1) 1px, transparent 1px),
-            radial-gradient(circle at 80% 70%, rgba(240, 147, 251, 0.08) 1px, transparent 1px);
-        background-size: 120px 120px, 80px 80px;
-        animation: dots-drift 25s ease-in-out infinite;
-    }
+  .social-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent, #6366f1), #8b5cf6);
+    color: #fff;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+  }
 
-    /* Contact Header */
-    .contact-header {
-        text-align: center;
-        margin-bottom: 4rem;
-        position: relative;
-        z-index: 2;
-    }
+  .social-card-label {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-primary, #f0f0f5);
+  }
 
-    .contact-header h1 {
-        font-size: 3.5rem;
-        background: linear-gradient(45deg, var(--text-color), var(--accent-color), var(--text-color));
-        background-size: 200% 200%;
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        animation: text-shimmer-contact 6s ease-in-out infinite;
-        margin-bottom: 1rem;
-        text-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
-        position: relative;
-        display: inline-block;
-    }
+  .social-card-label span {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--text-secondary, #9ca3af);
+    margin-top: 2px;
+  }
 
-    .contact-header h1::before {
-        content: '';
-        position: absolute;
-        top: -2px;
-        left: -2px;
-        right: -2px;
-        bottom: -2px;
-        background: rgba(99, 102, 241, 0.1);
-        border-radius: 8px;
-        z-index: -1;
-        animation: subtle-glow 8s ease-in-out infinite;
-    }
+  /* ── Personal Info ────────────────────────────────── */
+  .personal-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
 
-    .subtitle {
-        font-size: 1.3rem;
-        color: var(--text-secondary);
-        opacity: 0.9;
-    }
+  .info-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: rgba(18, 18, 26, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    color: var(--text-primary, #f0f0f5);
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
 
-    /* Contact Content */
-    .contact-content {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 4rem;
-        position: relative;
-        z-index: 2;
-    }
+  a.info-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(99, 102, 241, 0.15);
+    border-color: rgba(99, 102, 241, 0.25);
+  }
 
-    /* Contact Info */
-    .contact-info {
-        flex: 1;
-        max-width: 400px;
-        margin-right: 4rem;
-        display: flex;
-        flex-direction: column;
-        gap: 2rem;
-    }
+  .info-item-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent, #6366f1), #8b5cf6);
+    color: #fff;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
 
-    /* Social Links */
-    .social-links {
-        display: flex;
-        gap: 1.5rem;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
+  .info-item-text {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-primary, #f0f0f5);
+  }
 
-    .social-link {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 0.75rem;
-        text-decoration: none;
-        color: var(--text-secondary);
-        padding: 1.5rem;
-        border-radius: 15px;
-        background: var(--card-bg);
-        border: 1px solid var(--border-color);
-        box-shadow: 0 4px 12px var(--shadow-color);
-        transition: all 0.3s ease;
-        flex: 1;
-        min-width: 100px;
-    }
+  .info-item-text span {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--text-secondary, #9ca3af);
+    margin-top: 2px;
+  }
 
-    .social-link:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 8px 20px var(--hover-shadow);
-        color: var(--accent-color);
-        border-color: var(--accent-color);
-    }
+  /* ── CV Section ───────────────────────────────────── */
+  .cv-section {
+    padding: 1.5rem 1.25rem;
+    background: rgba(18, 18, 26, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+  }
 
-    .social-icon {
-        font-size: 2rem;
-        width: 4rem;
-        height: 4rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 50%;
-        background: linear-gradient(145deg, var(--bg-color), var(--card-bg));
-        box-shadow: inset 0 2px 4px var(--shadow-color);
-        transition: all 0.3s ease;
-    }
+  .cv-section h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary, #f0f0f5);
+    margin-bottom: 1rem;
+    letter-spacing: 0.02em;
+  }
 
-    .social-link:hover .social-icon {
-        transform: rotate(360deg) scale(1.1);
-        box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
-    }
+  .cv-buttons {
+    display: flex;
+    gap: 0.75rem;
+  }
 
-    .social-icon i {
-        font-size: 1.5rem;
-        color: white;
-    }
+  .cv-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.25rem;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    cursor: pointer;
+  }
 
-    .social-link span {
-        font-weight: 600;
-    }
+  .cv-btn-primary {
+    background: linear-gradient(135deg, var(--accent, #6366f1), #8b5cf6);
+    color: #fff;
+    border: none;
+  }
 
-    /* Personal Info Section */
-    .personal-info {
-        display: flex;
-        flex-direction: column;
-        gap: 1.5rem;
-        background: rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(15px);
-        border-radius: 15px;
-        padding: 1.5rem;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        box-shadow: 
-            0 8px 32px rgba(0, 0, 0, 0.1),
-            inset 0 1px 0 rgba(255, 255, 255, 0.2);
-    }
+  .cv-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(99, 102, 241, 0.3);
+  }
 
-    .info-link {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        color: var(--text-color);
-        text-decoration: none;
-        font-weight: 500;
-        transition: color 0.3s ease;
-    }
+  .cv-btn-secondary {
+    background: transparent;
+    color: var(--accent-light, #818cf8);
+    border: 1px solid var(--accent, #6366f1);
+  }
 
-    a.info-link {
-        background: linear-gradient(90deg, #e74c3c, #f39c12, #f1c40f, #2ecc71, #3498db, #9b59b6, #e74c3c);
-        background-size: 200% auto;
-        background-clip: text;
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        animation: rainbow-flow 3s linear infinite;
-        font-weight: 600;
-    }
+  .cv-btn-secondary:hover {
+    background: rgba(99, 102, 241, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(99, 102, 241, 0.15);
+  }
 
-    a.info-link:hover {
-        text-decoration: underline;
-    }
+  /* ── Right Column – Form Card ─────────────────────── */
+  .contact-form-card {
+    background: rgba(18, 18, 26, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 18px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
 
-    .info-link i {
-        font-size: 1.2rem;
-        color: var(--accent-color);
-        width: 20px;
-        text-align: center;
-    }
+  .contact-form-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent, #6366f1), #8b5cf6, var(--accent, #6366f1));
+    border-radius: 18px 18px 0 0;
+  }
 
-    /* CV Section */
-    .cv-section {
-        background: rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(15px);
-        padding: 1.5rem;
-        border-radius: 15px;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        box-shadow: 
-            0 8px 32px rgba(0, 0, 0, 0.1),
-            inset 0 1px 0 rgba(255, 255, 255, 0.2);
-    }
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
 
-    .cv-section h2 {
-        text-align: center;
-        margin-bottom: 1.5rem;
-        font-size: 1.8rem;
-        color: var(--text-color);
-    }
+  /* ── Form Groups ──────────────────────────────────── */
+  .form-group {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
 
-    .cv-buttons {
-        display: flex;
-        gap: 1.5rem;
-        justify-content: center;
-    }
+  .form-group label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-secondary, #9ca3af);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
 
-    .cv-button {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.75rem;
-        padding: 0.75rem 1.5rem;
-        border-radius: 50px;
-        color: white;
-        text-decoration: none;
-        font-weight: 600;
-        transition: all 0.3s ease;
-        border: 2px solid transparent;
-        background: var(--accent-color);
-    }
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    background: rgba(10, 10, 15, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    color: var(--text-primary, #f0f0f5);
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    outline: none;
+    resize: vertical;
+    box-sizing: border-box;
+  }
 
-    .cv-button:hover {
-        background: var(--accent-hover);
-        transform: translateY(-2px);
-        box-shadow: 0 6px 15px var(--hover-shadow);
-    }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder {
+    color: rgba(156, 163, 175, 0.4);
+  }
 
-    .cv-button:last-child {
-        background: transparent;
-        border: 2px solid var(--accent-color);
-        color: var(--accent-color);
-    }
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: var(--accent, #6366f1);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  }
 
-    .cv-button:last-child:hover {
-        background: var(--accent-color);
-        color: white;
-    }
+  /* ── Submit Button ────────────────────────────────── */
+  .submit-btn {
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent, #6366f1), #8b5cf6);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-top: 0.5rem;
+  }
 
-    /* Contact Form */
-    .contact-form {
-        background: rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(20px);
-        padding: 2.5rem;
-        border-radius: 20px;
-        box-shadow: 
-            0 20px 40px rgba(0, 0, 0, 0.1),
-            inset 0 1px 0 rgba(255, 255, 255, 0.2);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        position: relative;
-        overflow: hidden;
-    }
+  .submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(99, 102, 241, 0.35);
+  }
 
-    .contact-form::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 3px;
-        background: linear-gradient(90deg, #e74c3c, #f39c12, #f1c40f, #2ecc71, #3498db, #9b59b6);
-        background-size: 200% 100%;
-        animation: rainbow-flow 3s linear infinite;
-    }
+  .submit-btn::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -75%;
+    width: 50%;
+    height: 200%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.12),
+      transparent
+    );
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+    pointer-events: none;
+  }
 
-    .form-group {
-        margin-bottom: 2rem;
-        position: relative;
-    }
+  .submit-btn:hover::after {
+    left: 125%;
+  }
+</style>
 
-    .form-group label {
-        display: block;
-        margin-bottom: 0.75rem;
-        color: var(--text-color);
-        font-weight: 600;
-        font-size: 1rem;
-    }
+<section class="contact-section">
 
-    .form-group input,
-    .form-group textarea {
-        width: 100%;
-        padding: 1rem;
-        border: 2px solid rgba(255, 255, 255, 0.2);
-        border-radius: 12px;
-        font-size: 1rem;
-        transition: all 0.3s ease;
-        background: rgba(255, 255, 255, 0.05);
-        color: var(--text-color);
-        backdrop-filter: blur(10px);
-    }
+  <!-- Header -->
+  <div class="contact-header reveal">
+    <h1>Get in Touch</h1>
+    <p>Let's discuss your next project or opportunity</p>
+  </div>
 
-    .form-group input:focus,
-    .form-group textarea:focus {
-        outline: none;
-        border-color: var(--accent-color);
-        box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
-        transform: translateY(-2px);
-    }
+  <!-- Two-Column Grid -->
+  <div class="contact-grid">
 
-    /* Submit Button */
-    .submit-button {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.75rem;
-        width: 100%;
-        padding: 1.25rem;
-        background: linear-gradient(135deg, var(--accent-color), var(--accent-hover));
-        color: white;
-        border: none;
-        border-radius: 15px;
-        font-size: 1.1rem;
-        font-weight: 700;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        position: relative;
-        overflow: hidden;
-        box-shadow: 0 8px 25px rgba(99, 102, 241, 0.3);
-    }
+    <!-- Left Column — Contact Info -->
+    <div class="contact-info">
 
-    .submit-button::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: -100%;
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
-        transition: left 0.6s;
-    }
+      <!-- Social Links -->
+      <div class="social-links reveal">
+        <a href="https://github.com/disturbedbanana" target="_blank" rel="noopener noreferrer" class="social-card">
+          <div class="social-card-icon">
+            <i class="fab fa-github"></i>
+          </div>
+          <div class="social-card-label">
+            GitHub
+            <span>disturbedbanana</span>
+          </div>
+        </a>
 
-    .submit-button:hover::before {
-        left: 100%;
-    }
+        <a href="https://www.linkedin.com/in/lucas-guichard-link/" target="_blank" rel="noopener noreferrer" class="social-card">
+          <div class="social-card-icon">
+            <i class="fab fa-linkedin"></i>
+          </div>
+          <div class="social-card-label">
+            LinkedIn
+            <span>Lucas Guichard</span>
+          </div>
+        </a>
 
-    .submit-button:hover {
-        transform: translateY(-5px) scale(1.02);
-        box-shadow: 
-            0 15px 40px rgba(99, 102, 241, 0.4),
-            0 0 30px rgba(99, 102, 241, 0.3);
-    }
+        <a href="https://itch.io/profile/disturbedbanana" target="_blank" rel="noopener noreferrer" class="social-card">
+          <div class="social-card-icon">
+            <i class="fas fa-gamepad"></i>
+          </div>
+          <div class="social-card-label">
+            itch.io
+            <span>disturbedbanana</span>
+          </div>
+        </a>
+      </div>
 
-    .submit-button:active {
-        transform: translateY(-2px) scale(0.98);
-    }
+      <!-- Personal Info -->
+      <div class="personal-info reveal">
+        <a href="mailto:lucasguichard78@gmail.com" class="info-item">
+          <div class="info-item-icon">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <div class="info-item-text">
+            lucasguichard78@gmail.com
+            <span>Email</span>
+          </div>
+        </a>
 
-    .submit-button i {
-        font-size: 1.2rem;
-        transition: transform 0.3s ease;
-    }
+        <div class="info-item">
+          <div class="info-item-icon">
+            <i class="fas fa-phone"></i>
+          </div>
+          <div class="info-item-text">
+            06 95 04 14 90
+            <span>Phone</span>
+          </div>
+        </div>
+      </div>
 
-    .submit-button:hover i {
-        transform: translateX(5px) rotate(15deg);
-    }
+      <!-- CV Section -->
+      <div class="cv-section reveal">
+        <h3>CV</h3>
+        <div class="cv-buttons">
+          <a href="/assets/cv.pdf" target="_blank" class="cv-btn cv-btn-primary">
+            <i class="fas fa-eye"></i> View CV
+          </a>
+          <a href="/assets/cv.pdf" download class="cv-btn cv-btn-secondary">
+            <i class="fas fa-download"></i> Download CV
+          </a>
+        </div>
+      </div>
 
-    /* Animations */
-    @keyframes background-pulse {
-        0%, 100% { 
-            opacity: 0.7;
-            transform: scale(1);
-        }
-        50% { 
-            opacity: 1;
-            transform: scale(1.1);
-        }
-    }
+    </div>
 
-    @keyframes gentle-float {
-        0%, 100% { 
-            transform: translateY(0px) translateX(0px) scale(1);
-            opacity: 0.2;
-        }
-        25% { 
-            transform: translateY(-20px) translateX(15px) scale(1.1);
-            opacity: 0.4;
-        }
-        50% { 
-            transform: translateY(-10px) translateX(-10px) scale(0.9);
-            opacity: 0.3;
-        }
-        75% { 
-            transform: translateY(-30px) translateX(5px) scale(1.05);
-            opacity: 0.5;
-        }
-    }
+    <!-- Right Column — Contact Form -->
+    <div class="contact-form-card reveal">
+      <form action="https://formspree.io/f/mzzrnywb" method="POST" class="contact-form">
 
-    @keyframes dots-drift {
-        0%, 100% { 
-            transform: translate(0, 0);
-            opacity: 0.3;
-        }
-        50% { 
-            transform: translate(-20px, -15px);
-            opacity: 0.6;
-        }
-    }
+        <div class="form-group">
+          <label for="contact-name">Name</label>
+          <input type="text" id="contact-name" name="name" placeholder="Your name" required>
+        </div>
 
-    @keyframes text-shimmer-contact {
-        0%, 100% { background-position: 0% 50%; }
-        50% { background-position: 100% 50%; }
-    }
+        <div class="form-group">
+          <label for="contact-email">Email</label>
+          <input type="email" id="contact-email" name="email" placeholder="you@example.com" required>
+        </div>
 
-    @keyframes subtle-glow {
-        0%, 100% { 
-            opacity: 0.1;
-        }
-        50% { 
-            opacity: 0.3;
-        }
-    }
+        <div class="form-group">
+          <label for="contact-subject">Subject</label>
+          <input type="text" id="contact-subject" name="subject" placeholder="What is this about?" required>
+        </div>
 
-    @keyframes rainbow-flow {
-        0% { background-position: 0% 0%; }
-        100% { background-position: 200% 0%; }
-    }
+        <div class="form-group">
+          <label for="contact-message">Message</label>
+          <textarea id="contact-message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+        </div>
 
-    /* Responsive Design */
-    @media (max-width: 768px) {
-        .contact-content {
-            grid-template-columns: 1fr;
-            gap: 2rem;
-        }
+        <button type="submit" class="submit-btn">
+          <i class="fas fa-paper-plane"></i> Send Message
+        </button>
 
-        .contact-header h1 {
-            font-size: 2.5rem;
-        }
+      </form>
+    </div>
 
-        .social-links {
-            grid-template-columns: 1fr;
-        }
+  </div>
 
-        .contact-form {
-            padding: 2rem;
-        }
-    }
-</style> 
+</section>

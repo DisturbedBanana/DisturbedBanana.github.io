@@ -21,4 +21,8 @@ Thumbs.db
 *~
 
 # Logs
-*.log 
+*.log
+
+# Bundler
+.bundle/
+vendor/ 

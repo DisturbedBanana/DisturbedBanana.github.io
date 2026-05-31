@@ -1,4 +1,561 @@
 ---
 layout: default
 ---
-{{ content }} 
+{{ content }} <style>
+    /* ============================================
+       PROJECT PAGE — PREMIUM REDESIGN
+       Shared CSS structure across all project pages
+       ============================================ */
+
+    /* Container */
+    .project-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 4rem 2rem;
+        position: relative;
+    }
+
+    /* Header */
+    .project-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .project-header h1 {
+        font-size: 3rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #6366f1, #8b5cf6, #a78bfa);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+    }
+
+    /* Two-Column Content Grid */
+    .project-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+        margin-bottom: 2rem;
+    }
+
+    /* Image Container */
+    .project-image-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Glassmorphic Image Card */
+    .project-image {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        padding: 1rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+        width: 100%;
+    }
+
+    .project-image::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #6366f1, #8b5cf6, #a78bfa, #6366f1);
+        background-size: 200% 100%;
+        animation: gradient-flow 4s linear infinite;
+    }
+
+    .project-image img {
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+        display: block;
+        transition: transform 0.4s ease;
+    }
+
+    .project-image:hover {
+        transform: scale(1.02);
+        box-shadow: 0 20px 60px rgba(99, 102, 241, 0.15);
+    }
+
+    .project-image:hover img {
+        transform: scale(1.02);
+    }
+
+    /* Itch.io Button */
+    .itchio-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        background: rgba(250, 92, 92, 0.9);
+        color: #fff;
+        padding: 0.875rem 1.75rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        border: none;
+        box-shadow: 0 8px 25px rgba(250, 92, 92, 0.3);
+        position: relative;
+        overflow: hidden;
+        margin-top: 1.5rem;
+    }
+
+    .itchio-button::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+        transition: left 0.6s ease;
+    }
+
+    .itchio-button:hover::before {
+        left: 100%;
+    }
+
+    .itchio-button:hover {
+        transform: translateY(-3px);
+        box-shadow:
+            0 15px 40px rgba(250, 92, 92, 0.4),
+            0 0 20px rgba(250, 92, 92, 0.2);
+    }
+
+    .itchio-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: transform 0.3s ease;
+    }
+
+    .itchio-button:hover .itchio-icon {
+        transform: rotate(360deg) scale(1.1);
+    }
+
+    .itchio-icon i {
+        font-size: 22px;
+    }
+
+    /* Glassmorphic Description Card */
+    .project-description {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        padding: 2rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        position: relative;
+        overflow: hidden;
+        line-height: 1.8;
+    }
+
+    .project-description::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #6366f1, #8b5cf6, #a78bfa, #6366f1);
+        background-size: 200% 100%;
+        animation: gradient-flow 4s linear infinite;
+    }
+
+    .project-description h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--text-primary, #f0f0f5);
+        margin: 2rem 0 1rem;
+    }
+
+    .project-description h2:first-child {
+        margin-top: 0;
+    }
+
+    .project-description p {
+        color: var(--text-secondary, #9ca3af);
+        margin-bottom: 1.25rem;
+        font-size: 0.95rem;
+    }
+
+    .project-description strong {
+        color: var(--text-primary, #f0f0f5);
+    }
+
+    .project-description ul {
+        margin: 1rem 0;
+        padding-left: 1.25rem;
+        color: var(--text-secondary, #9ca3af);
+    }
+
+    .project-description li {
+        margin-bottom: 0.6rem;
+        position: relative;
+        font-size: 0.95rem;
+    }
+
+    .project-description li::marker {
+        color: var(--accent, #6366f1);
+    }
+
+    /* Download Link */
+    .download-link {
+        color: var(--accent, #6366f1);
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    .download-link::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #6366f1, #a78bfa);
+        transition: width 0.3s ease;
+    }
+
+    .download-link:hover {
+        color: var(--accent-light, #818cf8);
+    }
+
+    .download-link:hover::after {
+        width: 100%;
+    }
+
+    /* Scroll Indicator */
+    .scroll-indicator {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin-top: 2rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .scroll-indicator:hover {
+        transform: translateY(5px);
+    }
+
+    .scroll-text {
+        color: var(--text-secondary, #9ca3af);
+        font-size: 0.9rem;
+        font-weight: 500;
+        margin-bottom: 0.25rem;
+        letter-spacing: 0.02em;
+    }
+
+    .scroll-arrow {
+        color: var(--text-secondary, #9ca3af);
+        animation: bounce-arrow 2s ease-in-out infinite;
+        transition: color 0.3s ease;
+    }
+
+    .scroll-indicator:hover .scroll-arrow {
+        color: var(--accent, #6366f1);
+    }
+
+    @keyframes bounce-arrow {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(8px); }
+    }
+
+    /* ============================================
+       MY CONTRIBUTION SECTION
+       ============================================ */
+    .my-contribution-section {
+        margin-top: 4rem;
+        padding-top: 3rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .contribution-header {
+        text-align: center;
+        margin-bottom: 3rem;
+    }
+
+    .contribution-header h2 {
+        font-size: 2rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #6366f1, #8b5cf6, #a78bfa);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 0.75rem;
+    }
+
+    .contribution-subtitle {
+        font-size: 1.05rem;
+        color: var(--text-secondary, #9ca3af);
+        max-width: 700px;
+        margin: 0 auto;
+        line-height: 1.7;
+    }
+
+    .contribution-content {
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    /* Contribution Feature Card */
+    .contribution-feature {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        padding: 2.5rem;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 2rem;
+    }
+
+    .contribution-feature::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #6366f1, #8b5cf6, #a78bfa, #6366f1);
+        background-size: 200% 100%;
+        animation: gradient-flow 4s linear infinite;
+    }
+
+    .contribution-feature h3 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--text-primary, #f0f0f5);
+        margin-bottom: 1rem;
+    }
+
+    .contribution-feature > p {
+        color: var(--text-secondary, #9ca3af);
+        margin-bottom: 1.5rem;
+        line-height: 1.8;
+        font-size: 1rem;
+    }
+
+    /* Feature Showcase */
+    .feature-showcase {
+        margin-top: 1.5rem;
+    }
+
+    /* Puzzle Feature (nested inside contribution-feature) */
+    .puzzle-feature {
+        background: rgba(0, 0, 0, 0.2);
+        padding: 1.75rem;
+        border-radius: 12px;
+        margin-bottom: 2rem;
+        border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .puzzle-feature:last-child {
+        margin-bottom: 0;
+    }
+
+    .puzzle-feature h4 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--text-primary, #f0f0f5);
+        margin-bottom: 1.25rem;
+        text-align: center;
+    }
+
+    .puzzle-feature h6 {
+        font-size: 0.85rem;
+        color: var(--text-secondary, #9ca3af);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 0.75rem;
+        font-weight: 500;
+    }
+
+    .puzzle-feature > p {
+        font-size: 0.95rem;
+        text-align: center;
+        max-width: 750px;
+        margin: 1rem auto 0;
+        color: var(--text-secondary, #9ca3af);
+        line-height: 1.7;
+    }
+
+    /* Puzzle Image Grid */
+    .puzzle-image-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.25rem;
+        margin-bottom: 1rem;
+    }
+
+    .puzzle-image {
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 10px;
+        padding: 0.75rem;
+        text-align: center;
+    }
+
+    .puzzle-image img {
+        width: 100%;
+        height: auto;
+        border-radius: 8px;
+        display: block;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ============================================
+       TEAM SECTION
+       ============================================ */
+    .team-section {
+        margin-top: 4rem;
+        padding-top: 3rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .team-section > h2 {
+        font-size: 2rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #6366f1, #8b5cf6, #a78bfa);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.25rem;
+    }
+
+    .team-category {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        padding: 1.5rem;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .team-category:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(99, 102, 241, 0.1);
+    }
+
+    .team-category h3 {
+        color: var(--text-primary, #f0f0f5);
+        font-size: 0.95rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        letter-spacing: 0.01em;
+    }
+
+    .team-category p {
+        color: var(--text-secondary, #9ca3af);
+        line-height: 1.6;
+        font-size: 0.9rem;
+    }
+
+    /* ============================================
+       REVEAL ANIMATION
+       ============================================ */
+    .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        animation: revealUp 0.8s ease forwards;
+    }
+
+    .reveal:nth-child(2) { animation-delay: 0.15s; }
+    .reveal:nth-child(3) { animation-delay: 0.3s; }
+    .reveal:nth-child(4) { animation-delay: 0.45s; }
+
+    @keyframes revealUp {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* ============================================
+       ANIMATIONS
+       ============================================ */
+    @keyframes gradient-flow {
+        0% { background-position: 0% 0%; }
+        100% { background-position: 200% 0%; }
+    }
+
+    /* ============================================
+       RESPONSIVE
+       ============================================ */
+    @media (max-width: 768px) {
+        .project-container {
+            padding: 2.5rem 1.25rem;
+        }
+
+        .project-header h1 {
+            font-size: 2.25rem;
+        }
+
+        .project-content {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .project-description,
+        .contribution-feature {
+            padding: 1.5rem;
+        }
+
+        .contribution-header h2,
+        .team-section > h2 {
+            font-size: 1.75rem;
+        }
+
+        .contribution-feature h3 {
+            font-size: 1.5rem;
+        }
+
+        .puzzle-image-container {
+            grid-template-columns: 1fr;
+        }
+
+        .team-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const scrollIndicator = document.querySelector('.scroll-indicator');
+        const contributionSection = document.querySelector('.my-contribution-section');
+
+        if (scrollIndicator && contributionSection) {
+            scrollIndicator.addEventListener('click', function() {
+                contributionSection.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        }
+    });
+</script>

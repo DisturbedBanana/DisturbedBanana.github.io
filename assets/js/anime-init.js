@@ -1,8 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
     // Intro timeline for hero
-    const heroTitle = document.querySelector('.hero h1');
-    const heroSubtitle = document.querySelector('.hero .subtitle');
-    const heroButtons = document.querySelectorAll('.hero .cta-button');
+    const heroTitle = document.querySelector('.hero-section h1');
+    const heroSubtitle = document.querySelector('.hero-section .hero-title');
+    const heroButtons = document.querySelectorAll('.hero-section .btn');
 
     if (window.anime) {
         if (heroTitle) {
@@ -86,8 +86,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // Section titles
     revealWithAnime('.section-title', { duration: 650 });
 
+    // Generic reveals
+    revealWithAnime('.reveal', { duration: 700 });
+
     // Hero banner overhaul using anime.js examples (stagger, SVG draw, motion path)
-    const hero = document.querySelector('.hero');
+    const hero = document.querySelector('.hero-section');
     if (hero && window.anime) {
         ['hero-grid', 'hero-svg', 'hero-overlay', 'hero-burst', 'hero-ribbons'].forEach(cls => {
             document.querySelectorAll('.' + cls).forEach(n => n.remove());
@@ -263,7 +266,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // Subtle animated effects: gentle floating particles
 document.addEventListener('DOMContentLoaded', () => {
     if (!window.anime) return;
-    const hero = document.querySelector('.hero');
+    const hero = document.querySelector('.hero-section');
     if (!hero) return;
 
     // Gentle floating particles
@@ -310,7 +313,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // Floating geometric shapes behind hero content
 document.addEventListener('DOMContentLoaded', () => {
     if (!window.anime) return;
-    const hero = document.querySelector('.hero');
+    const hero = document.querySelector('.hero-section');
     if (!hero) return;
 
     // Create container for floating shapes
@@ -381,7 +384,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // Animated gradient background
 document.addEventListener('DOMContentLoaded', () => {
     if (!window.anime) return;
-    const hero = document.querySelector('.hero');
+    const hero = document.querySelector('.hero-section');
     if (!hero) return;
 
     // Create pronounced animated starfield background
@@ -500,7 +503,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // Animated tech grid lines
 document.addEventListener('DOMContentLoaded', () => {
     if (!window.anime) return;
-    const hero = document.querySelector('.hero');
+    const hero = document.querySelector('.hero-section');
     if (!hero) return;
 
     // Create animated grid lines container
